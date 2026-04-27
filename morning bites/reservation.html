@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Morning Bites || Reservation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="full-wrapper">
+
+  <!-- header -->
+  <div class="top-header">
+    <div class="logo-area">
+      <span onclick="openMenu()" class="menu-btn">☰</span>
+      <div class="logo-img">
+        <img src="images/logo.jpeg" alt="Morning Bites Logo">
+      </div>
+      <div class="logo-text">
+        <h2>Morning Bites</h2>
+        <p>Fresh breakfast every morning</p>
+      </div>
+      <button onclick="toggleTheme()" class="theme-btn">🌙</button>
+    </div>
+  </div>
+
+  <!-- nav overlay -->
+  <div class="nav-overlay" id="navOverlay">
+    <div class="nav-panel">
+      <button class="close-nav" id="closeNavBtn">&times;</button>
+      <h4>Explore Morning Bites</h4>
+      <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Menu</a></li>
+        <li><a href="reservation.html">Reservation</a></li>
+        <li><a href="#">Delivery</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="offers.html">Offers</a></li>
+        <li><a href="#">Gallery</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- hero -->
+  <div class="hero-reservation">
+    <h1>Reservation</h1>
+    <p>Book your table and enjoy a memorable dining experience</p>
+  </div>
+
+  <!-- form card -->
+  <div class="reservation-card">
+    <h2>Book a Table</h2>
+    <form id="reservationForm">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>FULL NAME</label>
+          <input type="text" placeholder="Enter your full name" required>
+        </div>
+        <div class="form-group">
+          <label>DATE</label>
+          <input type="date" required>
+        </div>
+        <div class="form-group">
+          <label>EMAIL ADDRESS</label>
+          <input type="email" placeholder="Enter your email" required>
+        </div>
+        <div class="form-group">
+          <label>TIME</label>
+          <input type="time" required>
+        </div>
+        <div class="form-group">
+          <label>PHONE NUMBER</label>
+          <input type="tel" placeholder="Enter your phone number" required>
+        </div>
+        <div class="form-group">
+          <label>NUMBER OF GUESTS</label>
+          <select>
+            <option>1 Guest</option>
+            <option>2 Guests</option>
+            <option>3 Guests</option>
+            <option>4 Guests</option>
+            <option>5+ Guests</option>
+          </select>
+        </div>
+        <div class="form-group full-width">
+          <label>SPECIAL REQUEST (OPTIONAL)</label>
+          <textarea placeholder="Add any special request"></textarea>
+        </div>
+        <div class="form-group full-width">
+          <button type="submit" class="submit-btn">Confirm Reservation</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- info cards -->
+  <div class="info-grid">
+    <div class="info-card">
+      <h3>🕐 Opening Hours</h3>
+      <p>Open Daily<br>8:00 AM – 8:00 PM</p>
+    </div>
+    <div class="info-card">
+      <h3>📍 Find Us</h3>
+      <p>123 Gourmet Street<br>Cairo, Egypt</p>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <footer class="footer-simple">
+    © 2026 Morning Bites - All Rights Reserved
+  </footer>
+<script src="script.js"></script>
+</div>
+
+</body>
+</html>

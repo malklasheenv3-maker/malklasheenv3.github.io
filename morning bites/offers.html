@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Morning Bites|| Exclusive Offers</title>
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+
+
+<body>
+ <div class="full-wrapper">
+   <!-- top header with logo + three bars on left side -->
+   <div class="top-header">
+     <div class="logo-area">
+        <!-- three bars button  -->
+        <span onclick="openMenu()" class="menu-btn">☰</span>
+        <!-- logo image container -->
+        <div class="logo-img">
+           <img src="images/logo.jpeg" alt="Morning Bites Logo">
+        </div>
+        <div class="logo-text">
+            <h2>Morning Bites</h2>
+            <p>Fresh breakfast every morning</p>
+        </div>
+        <button onclick="toggleTheme()" class="theme-btn">🌙</button>
+    </div>
+  </div>
+
+
+ <!-- Navigation overlay panel  -->
+ <div class="nav-overlay" id="navOverlay">
+    <div class="nav-panel">
+        <button class="close-nav" id="closeNavBtn">&times;</button>
+        <h4>Explore Morning Bites</h4>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Menu</a></li>
+            <li><a href="reservation.html">Reservation</a></li>
+            <li><a href="#">Delivery</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="offers.html">Offers</a></li>
+            <li><a href="#">Gallery</a></li>
+            <li><a href="#">Contact Us</a></li>
+        </ul>
+    </div>
+ </div>
+
+
+  <!-- Hero Offers header  -->
+  <div class="hero-offers">
+     <h1>Our Offers</h1>
+     <p>Good food is even better with great offers!<br>Check out our special deals made to brighten your mornings.</p>
+  </div>
+
+  <!-- SPECIAL card: Sunrise Delight Bowl (not in regular menu + strong discount) -->
+  <div class="spotlight-card">
+    <div class="spotlight-info">
+      <div class="limited-tag">✨ Limited time · Fan favorite ✨</div>
+      <h2>Sunrise Delight Bowl</h2>
+      <div class="price-line">
+         <span class="old-price">150 EGP</span>
+         <span class="new-price">75 EGP</span>
+      </div>
+      <div class="special-desc">
+         Blackberries and raspberries garnish a slice of cheesecake on a plate.<br>
+         <strong>Not on our regular menu — yet!</strong> If you love it, we'll add it permanently.<br>
+         50% OFF intro offer!
+      </div>
+      <button class="order-now-btn special-order">Order Now <i class="fas fa-arrow-right"></i></button>
+    </div>
+    <div class="spotlight-img">
+       <!-- src empty as per request, image placeholder -->
+       <img src="images/sunrise.jpeg" alt="Sunrise Delight Bowl">
+    </div>
+  </div>
+
+  <!-- 4 boom offers  -->
+  <div class="offer-grid">
+    <div class="offer-card">
+      <div class="card-img"><img src="images/offer 1.jpeg" alt="early bird"></div>
+      <div class="card-content">
+         <div class="card-title">Early Bird Offer</div>
+         <div class="card-desc">Monday to Friday · before 10 AM</div>
+         <span class="discount-chip">20% OFF on all orders</span>
+         <button class="order-card-btn core-order">Order Now →</button>
+      </div>
+    </div>
+    <div class="offer-card">
+      <div class="card-img"><img src="images/buddy offer.jpeg" alt="breakfast buddy"></div>
+      <div class="card-content">
+         <div class="card-title">Breakfast Buddy</div>
+         <div class="card-desc">Buy 1 breakfast meal · get 1 in half price (weekends)</div>
+         <span class="discount-chip">BOGO Half Price</span>
+         <button class="order-card-btn core-order">Order Now →</button>
+      </div>
+    </div>
+    <div class="offer-card">
+      <div class="card-img"><img src="images/salad.jpeg" alt="healthy happy"></div>
+      <div class="card-content">
+         <div class="card-title">Healthy & Happy</div>
+         <div class="card-desc">15% off all healthy bowls & salads, every day</div>
+         <span class="discount-chip">15% OFF</span>
+         <button class="order-card-btn core-order">Order Now →</button>
+      </div>
+    </div>
+    <div class="offer-card">
+      <div class="card-img"><img src="images/offer 4.jpeg" alt="coffee on us"></div>
+      <div class="card-content">
+         <div class="card-title">Coffee on Us</div>
+         <div class="card-desc">Free coffee with any sandwich or wrap</div>
+         <span class="discount-chip">FREE Coffee</span>
+         <button class="order-card-btn core-order">Order Now →</button>
+      </div>
+    </div>
+  </div>
+
+  <!--  offers on itemes from menu -->
+  <div class="section-title">🍽️ Special discounted bites</div>
+  <div class="menu-picks">
+      <!-- bakery -->
+      <div class="menu-item-card">
+         <div class="card-title">Croissant</div>
+         <div class="item-pricing">
+             <span class="item-old">45 EGP</span>
+             <span class="item-new">31.5 EGP</span>
+             <span class="discount-chip">-30%</span>
+         </div>
+         <button class="order-card-btn core-order">Order Now</button>
+      </div>
+      <div class="menu-item-card">
+         <div class="card-title">Chocolate Croissant</div>
+         <div class="item-pricing">
+             <span class="item-old">55 EGP</span>
+             <span class="item-new">41.25 EGP</span>
+             <span class="discount-chip">-25%</span>
+         </div>
+         <button class="order-card-btn core-order">Order Now</button>
+      </div>
+      <!-- sandwiches -->
+      <div class="menu-item-card">
+         <div class="card-title">Egg & Cheese Sandwich</div>
+         <div class="item-pricing">
+             <span class="item-old">45 EGP</span>
+             <span class="item-new">27 EGP</span>
+             <span class="discount-chip">-40%</span>
+         </div>
+         <button class="order-card-btn core-order">Order Now</button>
+      </div>
+      <div class="menu-item-card">
+         <div class="card-title">Smoked Turkey Sandwich</div>
+         <div class="item-pricing">
+             <span class="item-old">95 EGP</span>
+             <span class="item-new">76EGP</span>
+             <span class="discount-chip">-20%</span>
+         </div>
+         <button class="order-card-btn core-order">Order Now</button>
+      </div>
+      <!-- drinks -->
+      <div class="menu-item-card">
+         <div class="card-title">Café Latte</div>
+         <div class="item-pricing">
+             <span class="item-old">55 EGP</span>
+             <span class="item-new">41.25 EGP</span>
+             <span class="discount-chip">-25%</span>
+         </div>
+         <button class="order-card-btn core-order">Order Now</button>
+      </div>
+      <div class="menu-item-card">
+         <div class="card-title">Fresh Orange Juice</div>
+         <div class="item-pricing">
+             <span class="item-old">40 EGP</span>
+             <span class="item-new">30 EGP</span>
+             <span class="discount-chip">-25%</span>
+          </div>
+          <button class="order-card-btn core-order">Order Now</button>
+      </div>
+      <!-- sweets -->
+      <div class="menu-item-card">
+         <div class="card-title"> Waffles</div>
+         <div class="item-pricing">
+             <span class="item-old">75 EGP</span>
+             <span class="item-new">56.25 EGP</span>
+             <span class="discount-chip">-25%</span>
+         </div>
+         <button class="order-card-btn core-order">Order Now</button>
+      </div>
+      <div class="menu-item-card">
+         <div class="card-title">Pancakes</div>
+         <div class="item-pricing">
+             <span class="item-old">65 EGP</span>
+             <span class="item-new">52 EGP</span>
+             <span class="discount-chip">-20%</span>
+         </div>
+         <button class="order-card-btn core-order">Order Now</button>
+      </div>
+  </div>
+
+  <div style="font-size:0.7rem; text-align:center; margin-top: 1rem; color:#b18f72;">
+     *Offers cannot be combined with other promotions.
+  </div>
+  
+  
+  <footer class="footer-simple">
+     © 2026 Morning Bites - All Rights Reserved 
+  </footer>
+<script src="script.js" ></script>
+</div>
+ 
+</body>
+</html>
