@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Morning Bites || Contact Us</title>
+  <!-- ربط ملف الستايل المشترك لكل الصفحات -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="full-wrapper">
+
+  <!-- ====== TOP HEADER (لوجو + زرار القائمة + زرار الثيم) ====== -->
+  <!-- نفس الهيدر الموجود في index, Menu, offers, reservation -->
+  <div class="top-header">
+    <div class="logo-area">
+      <!-- زرار ☰ بيفتح القائمة الجانبية — openMenu() معرّفة في script.js -->
+      <span onclick="openMenu()" class="menu-btn">☰</span>
+
+      <!-- صورة اللوجو -->
+      <div class="logo-img">
+        <img src="images/logo.jpeg" alt="Morning Bites Logo">
+      </div>
+
+      <!-- اسم المطعم والـ tagline (بيظهروا على اليمين بالـ CSS) -->
+      <div class="logo-text">
+        <h2>Morning Bites</h2>
+        <p>Fresh breakfast every morning</p>
+      </div>
+
+      <!-- زرار تبديل الثيم (داكن/فاتح) — toggleTheme() في script.js -->
+      <button onclick="toggleTheme()" class="theme-btn">🌙</button>
+    </div>
+  </div>
+
+  <!-- ====== NAVIGATION OVERLAY (القائمة الجانبية) ====== -->
+  <!-- بتظهر لما تضغط ☰ — بتتحكم فيها class="active" من script.js -->
+  <div class="nav-overlay" id="navOverlay">
+    <div class="nav-panel">
+      <!-- زرار الإغلاق × — بيشتغل من script.js -->
+      <button class="close-nav" id="closeNavBtn">&times;</button>
+      <h4>Explore Morning Bites</h4>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="Menu.html">Menu</a></li>
+        <li><a href="reservation.html">Reservation</a></li>
+        <li><a href="delivery.html">Delivery</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="offers.html">Offers</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ====== HERO BANNER — نفس الكلاس المستخدم في offers و Menu ====== -->
+  <div class="hero-offers">
+    <h1>📬 Contact Us</h1>
+    <p>We would love to hear from you! Send us a message and we'll get back to you shortly.</p>
+  </div>
+
+  <!-- ====== CONTACT SECTION (صندوق المعلومات + الفورم) ====== -->
+  <div class="contact-layout">
+
+    <!-- ---- الجانب الأيسر: معلومات التواصل + صورة ---- -->
+    <div class="contact-info-side">
+      <h2>Get in Touch</h2>
+      <p class="contact-tagline">Have a question, feedback, or special request? We're always happy to help.</p>
+
+      <!-- بطاقة الإيميل -->
+      <div class="contact-detail-card">
+        <span class="contact-icon">✉</span>
+        <div>
+          <div class="contact-detail-label">Email</div>
+          <div class="contact-detail-value">info.contact.com</div>
+        </div>
+      </div>
+
+      <!-- بطاقة التليفون -->
+      <div class="contact-detail-card">
+        <span class="contact-icon">☎</span>
+        <div>
+          <div class="contact-detail-label">Phone</div>
+          <div class="contact-detail-value">17221</div>
+        </div>
+      </div>
+
+      <!-- بطاقة العنوان -->
+      <div class="contact-detail-card">
+        <span class="contact-icon">📍</span>
+        <div>
+          <div class="contact-detail-label">Address</div>
+          <div class="contact-detail-value">123 Gourmet Street, Cairo, Egypt</div>
+        </div>
+      </div>
+
+      <!-- بطاقة ساعات العمل -->
+      <div class="contact-detail-card">
+        <span class="contact-icon">🕐</span>
+        <div>
+          <div class="contact-detail-label">Opening Hours</div>
+          <div class="contact-detail-value">Daily · 8:00 AM – 8:00 PM</div>
+        </div>
+      </div>
+
+      <!-- صورة Contact (نفس الصورة الأصلية) -->
+      <img
+        class="contact-image"
+        src="images/contactUs.png" alt="Contact Morning Bites"
+      >
+    </div>
+
+    <!-- ---- الجانب الأيمن: فورم التواصل ---- -->
+    <!-- استخدمنا نفس كلاس reservation-card عشان يبقى نفس الشكل -->
+    <div class="reservation-card contact-form-side">
+      <h2>Send a Message</h2>
+
+      <!-- onsubmit بيستدعي showToast() من script.js عشان يظهر رسالة النجاح -->
+      <form onsubmit="showToast(event)">
+        <div class="form-grid">
+
+          <!-- حقل الاسم -->
+          <div class="form-group">
+            <label>NAME</label>
+            <input type="text" placeholder="Enter your name" required>
+          </div>
+
+          <!-- حقل الإيميل -->
+          <div class="form-group">
+            <label>EMAIL</label>
+            <input type="email" placeholder="Enter your email" required>
+          </div>
+
+          <!-- حقل الموضوع — full-width عشان ياخد العرض الكامل -->
+          <div class="form-group full-width">
+            <label>SUBJECT</label>
+            <input type="text" placeholder="What's this about?" required>
+          </div>
+
+          <!-- حقل الرسالة — full-width -->
+          <div class="form-group full-width">
+            <label>HOW CAN WE HELP YOU</label>
+            <textarea placeholder="Describe your question or request..." required></textarea>
+          </div>
+
+          <!-- زرار الإرسال — نفس كلاس submit-btn في reservation -->
+          <div class="form-group full-width">
+            <button type="submit" class="submit-btn">Send Message ✉</button>
+          </div>
+
+        </div>
+      </form>
+    </div>
+
+  </div>
+
+  <!-- ====== TOAST NOTIFICATION (رسالة النجاح) ====== -->
+  <!-- بتظهر مؤقتاً لما الفورم يتبعت — بتتحكم فيها showToast() في script.js -->
+  <div id="toast" class="toast">✓ Message Sent Successfully</div>
+
+  <!-- ====== FOOTER — نفس الفوتر في كل الصفحات ====== -->
+  <footer class="footer-simple">© 2026 Morning Bites - All Rights Reserved</footer>
+
+</div>
+
+<!-- ربط ملف الـ JS المشترك -->
+<script src="script.js"></script>
+</body>
+</html>

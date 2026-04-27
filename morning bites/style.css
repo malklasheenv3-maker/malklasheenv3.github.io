@@ -1,17 +1,35 @@
-/* ============================================
-   GLOBAL — shared by ALL pages
-   ============================================ */
-.full-wrapper * {
+/* ============================================================
+   style.css — Morning Bites
+   يشتغل على كل الصفحات الـ 8:
+   index, Menu, offers, reservation, delivery, about, contact, gallery
+   ============================================================ */
+
+
+/* ============================================================
+   RESET — إزالة الـ margin والـ padding الافتراضية
+   ============================================================ */
+* {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
+
+
+/* ============================================================
+   BODY — الإعدادات الأساسية لكل الصفحات
+   ============================================================ */
 body {
   font-family: 'Inter', sans-serif;
-  background-color: #fff9f2;
-  color: #2c241a;
+  background-color: #fff9f2;   /* خلفية بيضاء دافية */
+  color: #2c241a;               /* لون النص الداكن */
   line-height: 1.4;
 }
+
+
+/* ============================================================
+   FULL WRAPPER — الحاوية الرئيسية اللي بتحدد عرض الصفحة
+   بتُستخدم في كل الصفحات
+   ============================================================ */
 .full-wrapper {
   max-width: 1400px;
   margin: 0 auto;
@@ -19,9 +37,10 @@ body {
 }
 
 
-/* ============================================
-   HEADER — shared by ALL pages
-   ============================================ */
+/* ============================================================
+   TOP HEADER — الهيدر العلوي (لوجو + زرار القائمة + زرار الثيم)
+   بيتكرر في كل الصفحات
+   ============================================================ */
 .top-header {
   display: flex;
   align-items: center;
@@ -30,11 +49,15 @@ body {
   flex-wrap: wrap;
   gap: 1rem;
 }
+
+/* المنطقة اللي فيها اللوجو وزرار القائمة */
 .logo-area {
   display: flex;
   align-items: center;
   gap: 1rem;
 }
+
+/* زرار الـ ☰ اللي بيفتح القائمة الجانبية */
 .menu-btn {
   font-size: 1.8rem;
   cursor: pointer;
@@ -44,10 +67,14 @@ body {
 .menu-btn:hover {
   color: #a66227;
 }
+
+/* صورة اللوجو */
 .logo-img img {
   width: 140px;
   border-radius: 50px;
 }
+
+/* اسم المطعم والـ tagline في اليمين */
 .logo-text {
   display: flex;
   flex-direction: column;
@@ -70,6 +97,8 @@ body {
   margin-top: 2px;
   text-align: right;
 }
+
+/* زرار تغيير الثيم (داكن/فاتح) */
 .theme-btn {
   background: #eedbcb;
   border: none;
@@ -86,9 +115,12 @@ body {
 }
 
 
-/* ============================================
-   NAVIGATION OVERLAY — shared by ALL pages
-   ============================================ */
+/* ============================================================
+   NAVIGATION OVERLAY — القائمة الجانبية اللي بتنزل من الشمال
+   بتتفعل لما تضغط ☰ في أي صفحة
+   ============================================================ */
+
+/* الطبقة الشفافة خلف القائمة */
 .nav-overlay {
   position: fixed;
   top: 0;
@@ -102,6 +134,8 @@ body {
   opacity: 0;
   transition: 0.25s ease;
 }
+
+/* اللوحة البيضاء اللي فيها الروابط */
 .nav-panel {
   position: fixed;
   top: 0;
@@ -112,19 +146,23 @@ body {
   box-shadow: 8px 0 32px rgba(0,0,0,0.08);
   padding: 2rem 1.8rem;
   z-index: 1100;
-  transform: translateX(-100%);
+  transform: translateX(-100%);   /* مخفية لليسار بالأول */
   transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
   display: flex;
   flex-direction: column;
   gap: 1.2rem;
 }
+
+/* لما تُضاف class="active" بالـ JS تظهر القائمة */
 .nav-overlay.active {
   visibility: visible;
   opacity: 1;
 }
 .nav-overlay.active .nav-panel {
-  transform: translateX(0);
+  transform: translateX(0);   /* بتتحرك للشاشة */
 }
+
+/* عنوان القائمة */
 .nav-panel h4 {
   font-size: 1.2rem;
   font-weight: 600;
@@ -133,6 +171,8 @@ body {
   margin-bottom: 0.8rem;
   color: #c17b3a;
 }
+
+/* قائمة الروابط */
 .nav-links {
   list-style: none;
   display: flex;
@@ -147,12 +187,15 @@ body {
   display: block;
   padding: 0.4rem 0.6rem;
   border-left: 3px solid transparent;
+  transition: 0.2s;
 }
 .nav-links li a:hover {
   border-left-color: #c17b3a;
   color: #c17b3a;
   background: #fef5ec;
 }
+
+/* زرار الـ × لإغلاق القائمة */
 .close-nav {
   align-self: flex-end;
   background: none;
@@ -164,9 +207,9 @@ body {
 }
 
 
-/* ============================================
-   FOOTER — shared by ALL pages
-   ============================================ */
+/* ============================================================
+   FOOTER — أسفل كل الصفحات
+   ============================================================ */
 .footer-simple {
   margin-top: 3rem;
   text-align: center;
@@ -177,11 +220,10 @@ body {
 }
 
 
-/* ============================================
-   OFFERS PAGE — offers.html only
-   ============================================ */
-
-/* hero banner */
+/* ============================================================
+   HERO BANNER — البانر العلوي المشترك (offers, Menu, delivery,
+   about, contact)
+   ============================================================ */
 .hero-offers {
   background: #ffece2;
   border-radius: 36px;
@@ -199,7 +241,235 @@ body {
   font-size: 0.9rem;
 }
 
-/* spotlight special card */
+
+/* ============================================================
+   INDEX PAGE — الصفحة الرئيسية فقط
+   ============================================================ */
+
+/* قسم الـ Hero (صورة كبيرة + نص ترحيبي) */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  background: #ffece2;
+  border-radius: 36px;
+  padding: 2rem;
+  margin-bottom: 2.5rem;
+}
+.hero-text h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+.hero-text p {
+  color: #6f5540;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+.hero-img img {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 28px;
+  object-fit: cover;
+  background: #edd7c4;
+}
+
+/* قسم الأطباق المميزة */
+.featured {
+  margin-bottom: 2.5rem;
+}
+.featured h2 {
+  font-size: 1.7rem;
+  font-weight: 700;
+  margin-bottom: 1.2rem;
+}
+
+/* الكروت (grid) */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap:  1rem;
+}
+.card {
+  width: 250px;
+  background: white;
+  border-radius: 24px;
+  padding: 1rem;
+  border: 1px solid #f0e2d4;
+  text-align: center;
+  transition: 0.2s;
+  justify-content: center;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -8px rgba(0,0,0,0.08);
+}
+.card .img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 16px;
+  background: #faf0e6;
+  margin-bottom: 0.6rem;
+}
+.card p {
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+.price {
+  font-size: 0.85rem;
+  color: #c17b3a;
+  font-weight: 600;
+}
+
+/* أزرار الـ actions (View Menu, Reserve, Delivery) */
+.actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+  justify-content: center;
+}
+.actions a {
+  text-decoration: none;
+}
+.action-btn {
+  background-color: #c17b3a;
+  border: none;
+  padding: 0.7rem 1.6rem;
+  border-radius: 40px;
+  font-weight: 700;
+  color: white;
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.action-btn:hover {
+  background-color: #a66227;
+  transform: translateY(-2px);
+}
+
+
+/* ============================================================
+   MENU PAGE — Menu.html فقط
+   ============================================================ */
+
+/* عناوين الأقسام الكبيرة (🥐 Breakfast) */
+.section-title {
+  font-size: 1.7rem;
+  font-weight: 700;
+  margin: 2.5rem 0 1rem 0;
+  letter-spacing: -0.3px;
+}
+
+/* عناوين الأقسام الصغيرة (Fresh Bakery, Sandwiches...) */
+.subsection-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #c17b3a;
+  margin: 1.5rem 0 0.8rem 0;
+  border-left: 4px solid #c17b3a;
+  padding-left: 0.6rem;
+}
+
+/* الـ grid لكروت المنيو */
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+ justify-content: center;
+}
+
+/* كرت الأكلة الواحدة في المنيو */
+.croisants {
+  background: white;
+  border-radius: 24px;
+  padding: 1rem;
+  border: 1px solid #f0e2d4;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  transition: 0.2s;
+}
+.croisants:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -8px rgba(0,0,0,0.08);
+}
+.croisants .img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 16px;
+  background: #faf0e6;
+}
+.croisants h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #2c241a;
+}
+.ingredients {
+  font-size: 0.75rem;
+  color: #876e55;
+  line-height: 1.4;
+}
+
+
+/* ============================================================
+   ORDER BUTTONS — زرار "Order Now" المستخدم في Menu + offers
+   ============================================================ */
+
+/* زرار كبير ملون (Spotlight card) */
+.order-now-btn {
+  background-color: #c17b3a;
+  border: none;
+  padding: 0.7rem 1.8rem;
+  border-radius: 40px;
+  font-weight: 700;
+  color: white;
+  font-family: inherit;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  margin-top: 0.6rem;
+  transition: 0.2s;
+}
+.order-now-btn:hover {
+  background-color: #a66227;
+  transform: translateY(-2px);
+}
+
+/* زرار صغير بحدود (كروت المنيو والعروض) */
+.order-card-btn {
+  background: transparent;
+  border: 1.8px solid #c17b3a;
+  border-radius: 40px;
+  padding: 0.45rem 0;
+  width: 100%;
+  font-weight: 600;
+  color: #c17b3a;
+  margin-top: 0.6rem;
+  cursor: pointer;
+  transition: 0.2s;
+  font-family: inherit;
+  font-size: 0.85rem;
+}
+.order-card-btn:hover {
+  background: #c17b3a;
+  color: white;
+}
+
+
+/* ============================================================
+   OFFERS PAGE — offers.html فقط
+   ============================================================ */
+
+/* الكرت الضخم للعرض المميز (Sunrise Delight Bowl) */
 .spotlight-card {
   background: linear-gradient(115deg, #fff5ea, #fffbf6);
   border-radius: 40px;
@@ -213,9 +483,9 @@ body {
   border: 1px solid #ffe2c4;
   box-shadow: 0 12px 22px -12px rgba(0,0,0,0.01);
 }
-.spotlight-info {
-  flex: 2;
-}
+.spotlight-info { flex: 2; }
+
+/* شريط "Limited time" البرتقالي */
 .limited-tag {
   background: #cb6e2e;
   display: inline-block;
@@ -233,6 +503,8 @@ body {
   margin-bottom: 0.5rem;
   color: #2e241d;
 }
+
+/* سطر السعر (قديم + جديد) */
 .price-line {
   display: flex;
   align-items: baseline;
@@ -254,30 +526,9 @@ body {
   color: #5f4c38;
   max-width: 500px;
 }
-.order-now-btn {
-  background-color: #c17b3a;
-  border: none;
-  padding: 0.7rem 1.8rem;
-  border-radius: 40px;
-  font-weight: 700;
-  color: white;
-  font-family: inherit;
-  font-size: 0.9rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  margin-top: 0.6rem;
-  transition: 0.2s;
-}
-.order-now-btn:hover {
-  background-color: #a66227;
-  transform: translateY(-2px);
-}
-.spotlight-img {
-  flex: 1;
-  text-align: center;
-}
+
+/* صورة العرض المميز */
+.spotlight-img { flex: 1; text-align: center; }
 .spotlight-img img {
   width: 100%;
   height: 100%;
@@ -286,17 +537,17 @@ body {
   background: #edd7c4;
   transition: transform 0.2s;
 }
-.spotlight-img img:hover {
-  transform: scale(1.02);
-}
+.spotlight-img img:hover { transform: scale(1.02); }
 
-/* 4 offers grid */
+/* الـ grid للعروض الـ 4 الكبيرة */
 .offer-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 1.8rem;
   margin: 2rem 0 2.5rem 0;
 }
+
+/* كرت العرض الواحد */
 .offer-card {
   background: white;
   border-radius: 28px;
@@ -309,6 +560,8 @@ body {
   transform: translateY(-5px);
   box-shadow: 0 20px 28px -12px rgba(0,0,0,0.08);
 }
+
+/* حاوية الصورة في كرت العرض */
 .card-img {
   background: #faf0e6;
   height: 290px;
@@ -321,9 +574,9 @@ body {
   height: 100%;
   object-fit: cover;
 }
-.card-content {
-  padding: 1rem 1.2rem 1.3rem;
-}
+
+/* محتوى النص في كرت العرض */
+.card-content { padding: 1rem 1.2rem 1.3rem; }
 .card-title {
   font-size: 1.3rem;
   font-weight: 700;
@@ -333,6 +586,8 @@ body {
   color: #876e55;
   margin: 4px 0 8px;
 }
+
+/* شريط الخصم (20% OFF) */
 .discount-chip {
   background: #fae5d2;
   display: inline-block;
@@ -342,43 +597,24 @@ body {
   font-weight: 600;
   color: #bc6f32;
 }
-.order-card-btn {
-  background: transparent;
-  border: 1.8px solid #c17b3a;
-  border-radius: 40px;
-  padding: 0.45rem 0;
-  width: 100%;
-  font-weight: 600;
-  color: #c17b3a;
-  margin-top: 1rem;
-  cursor: pointer;
-  transition: 0.2s;
-  font-family: inherit;
-}
-.order-card-btn:hover {
-  background: #c17b3a;
-  color: white;
-}
 
-/* discounted menu items grid */
-.section-title {
-  font-size: 1.7rem;
-  font-weight: 700;
-  margin: 2.5rem 0 1rem 0;
-  letter-spacing: -0.3px;
-}
+/* الـ grid للأكلات المخفّضة */
 .menu-picks {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 1.8rem;
   margin-bottom: 2rem;
 }
+
+/* كرت الأكلة المخفّضة */
 .menu-item-card {
   background: white;
   border-radius: 24px;
   padding: 1rem;
   border: 1px solid #f0e2d4;
 }
+
+/* سطر سعر الأكلة المخفّضة */
 .item-pricing {
   display: flex;
   align-items: baseline;
@@ -397,11 +633,11 @@ body {
 }
 
 
-/* ============================================
-   RESERVATION PAGE — reservation.html only
-   ============================================ */
+/* ============================================================
+   RESERVATION PAGE — reservation.html فقط
+   ============================================================ */
 
-/* hero banner */
+/* بانر الـ hero لصفحة الحجز */
 .hero-reservation {
   background: #ffece2;
   border-radius: 36px;
@@ -419,7 +655,7 @@ body {
   font-size: 0.9rem;
 }
 
-/* form card */
+/* كرت الفورم (Reservation + Delivery + Contact) */
 .reservation-card {
   background: linear-gradient(115deg, #fff5ea, #fffbf6);
   border: 1px solid #ffe2c4;
@@ -434,6 +670,8 @@ body {
   margin-bottom: 1.5rem;
   color: #2e241d;
 }
+
+/* الـ grid داخل الفورم (عمودين) */
 .form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -444,15 +682,19 @@ body {
   flex-direction: column;
   gap: 0.4rem;
 }
-.form-group.full-width {
-  grid-column: 1 / -1;
-}
+
+/* الحقل اللي بياخد عرض كامل (textarea, submit) */
+.form-group.full-width { grid-column: 1 / -1; }
+
+/* label فوق كل حقل */
 .form-group label {
   font-size: 0.75rem;
   font-weight: 700;
   color: #c17b3a;
   letter-spacing: 0.5px;
 }
+
+/* حقول الإدخال والـ select والـ textarea */
 .form-group input,
 .form-group select,
 .form-group textarea {
@@ -470,12 +712,14 @@ body {
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
-  border-color: #c17b3a;
+  border-color: #c17b3a;   /* حدود برتقالية لما تركّز على الحقل */
 }
 .form-group textarea {
   resize: vertical;
   min-height: 90px;
 }
+
+/* زرار الإرسال */
 .submit-btn {
   background-color: #c17b3a;
   border: none;
@@ -495,7 +739,7 @@ body {
   transform: translateY(-2px);
 }
 
-/* opening hours + location cards */
+/* الـ grid لكروت المعلومات (ساعات العمل + الموقع...) */
 .info-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -503,6 +747,8 @@ body {
   max-width: 800px;
   margin: 0 auto 2.5rem auto;
 }
+
+/* كرت معلومة واحدة */
 .info-card {
   background: white;
   border: 1px solid #f0e0d0;
@@ -523,15 +769,95 @@ body {
 }
 
 
-/* ============================================
-   DARK MODE — shared by ALL pages
-   ============================================ */
-.dark {
-  background-color: #201c1c;
-  color: white;
+/* ============================================================
+   ABOUT PAGE — about.html فقط
+   ============================================================ */
+
+/* كرت القصة (صورة + نص جنب بعض) */
+.about-story-card {
+  background: linear-gradient(115deg, #fff5ea, #fffbf6);
+  border: 1px solid #ffe2c4;
+  border-radius: 40px;
+  padding: 2rem 2.5rem;
+  margin-bottom: 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: center;
+}
+.about-story-img {
+  flex: 1;
+  min-width: 220px;
+}
+.about-story-img img {
+  width: 100%;
+  border-radius: 28px;
+  object-fit: cover;
+  background: #edd7c4;
+  min-height: 240px;
+}
+.about-story-text {
+  flex: 2;
+  min-width: 240px;
+}
+.about-story-text h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin: 0.6rem 0;
+  color: #2e241d;
+}
+.about-story-text p {
+  color: #5f4c38;
+  margin-bottom: 0.8rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
 }
 
-/* header & nav dark */
+/* الـ grid لكروت القيم الـ 4 */
+.about-values-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+/* الـ grid للأرقام الإحصائية */
+.about-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+/* كرت رقم إحصائي واحد */
+.stat-card {
+  background: white;
+  border: 1px solid #f0e0d0;
+  border-radius: 28px;
+  padding: 1.5rem;
+  text-align: center;
+}
+.stat-number {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #c17b3a;
+}
+.stat-label {
+  font-size: 0.8rem;
+  color: #6f5540;
+  margin-top: 0.3rem;
+}
+
+
+/* ============================================================
+   DARK MODE — بيشتغل على كل الصفحات لما تضغط 🌙
+   ============================================================ */
+body.dark {
+  background-color: #201c1c;
+  color: #f0e6da;
+}
+
+/* الهيدر والقائمة داكنين */
 body.dark .nav-panel {
   background: #1e1e1e;
   border-color: #2e2018;
@@ -539,47 +865,60 @@ body.dark .nav-panel {
 body.dark .logo-text h2 { color: #e8935a; }
 body.dark .logo-text p  { color: #a07850; }
 
-/* footer dark */
+/* الفوتر داكن */
 body.dark .footer-simple {
   border-color: #2e2018;
   color: #a07850;
 }
 
-/* offers page  only dark */
+/* كروت وخلفيات داكنة */
 body.dark .offer-card,
-body.dark .menu-item-card {
+body.dark .menu-item-card,
+body.dark .croisants,
+body.dark .card,
+body.dark .info-card,
+body.dark .stat-card {
   background: #1e1e1e;
   border-color: #2e2018;
 }
-body.dark .card-img    { background: #1a1008; }
-body.dark .hero-offers { background: #1a1008; }
-body.dark .spotlight-card {
+
+/* خلفيات البانرات داكنة */
+body.dark .hero-offers,
+body.dark .hero-reservation { background: #1a1008; }
+body.dark .card-img          { background: #1a1008; }
+
+/* كرت الـ spotlight والـ reservation والـ about داكنين */
+body.dark .spotlight-card,
+body.dark .reservation-card,
+body.dark .about-story-card {
   background: #1c1409;
   border-color: #3a2010;
 }
+
+/* نصوص داكنة */
+body.dark .card-title,
+body.dark .section-title     { color: #f0e6da; }
+body.dark .card-desc,
+body.dark .special-desc,
+body.dark .about-story-text p { color: #a07850; }
+body.dark .old-price,
+body.dark .item-old           { color: #806050; }
+body.dark .new-price,
+body.dark .item-new           { color: #f07830; }
+
+/* شريط الخصم داكن */
 body.dark .discount-chip {
   background: #2e200f;
   color: #e8935a;
 }
-body.dark .card-title,
-body.dark .section-title { color: #f0e6da; }
-body.dark .card-desc,
-body.dark .special-desc  { color: #a07850; }
-body.dark .old-price,
-body.dark .item-old      { color: #806050; }
-body.dark .new-price,
-body.dark .item-new      { color: #f07830; }
+
+/* زرار Order الصغير داكن */
 body.dark .order-card-btn {
   border-color: #e8935a;
   color: #e8935a;
 }
 
-/* reservation page dark */
-body.dark .reservation-card {
-  background: #1c1409;
-  border-color: #3a2010;
-}
-body.dark .reservation-card h2 { color: #f0e6da; }
+/* حقول الفورم داكنة */
 body.dark .form-group input,
 body.dark .form-group select,
 body.dark .form-group textarea {
@@ -587,29 +926,41 @@ body.dark .form-group textarea {
   border-color: #2e2018;
   color: #f0e6da;
 }
-body.dark .info-card {
-  background: #1e1e1e;
-  border-color: #2e2018;
+
+/* الـ hero في index داكن */
+body.dark .hero { background: #1a1008; }
+
+/* كروت الـ actions داكنة */
+body.dark .action-btn {
+  background-color: #a66227;
 }
-body.dark .info-card p      { color: #a07850; }
-body.dark .hero-reservation { background: #1a1008; }
 
 
-/* ============================================
-   MEDIA QUERY — shared by ALL pages
-   ============================================ */
+/* ============================================================
+   RESPONSIVE — للشاشات الصغيرة (موبايل)
+   ============================================================ */
 @media (max-width: 680px) {
-  /* global */
+  /* تصغير الـ padding الكلي */
   .full-wrapper { padding: 1rem; }
 
-  /* offers page */
+  /* تصغير العناوين */
   .spotlight-info h2 { font-size: 1.5rem; }
   .new-price         { font-size: 1.6rem; }
 
-  /* reservation page */
+  /* الفورم عمود واحد */
   .form-grid        { grid-template-columns: 1fr; }
   .info-grid        { grid-template-columns: 1fr; }
   .reservation-card { padding: 1.5rem 1.2rem; }
+
+  /* الـ hero في index تحت بعض */
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+  .hero-text h1 { font-size: 1.5rem; }
+
+  /* الـ about story تحت بعض */
+  .about-story-card { flex-direction: column; }
 }
 
 
@@ -617,6 +968,295 @@ body.dark .hero-reservation { background: #1a1008; }
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ 
+  
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ============================================================
+   CONTACT PAGE — contact.html فقط
+   ============================================================ */
+
+/* الـ layout الرئيسي: عمودين (معلومات + فورم) جنب بعض */
+.contact-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+  align-items: flex-start;
+}
+
+/* الجانب الأيسر: المعلومات + الصورة */
+.contact-info-side {
+  flex: 1;
+  min-width: 260px;
+}
+.contact-info-side h2 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #2e241d;
+  margin-bottom: 0.4rem;
+}
+
+/* النص التعريفي تحت العنوان */
+.contact-tagline {
+  font-size: 0.85rem;
+  color: #876e55;
+  margin-bottom: 1.4rem;
+  line-height: 1.6;
+}
+
+/* بطاقة معلومة تواصل واحدة (إيميل / تليفون / عنوان / ساعات) */
+.contact-detail-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  background: white;
+  border: 1px solid #f0e2d4;
+  border-radius: 20px;
+  padding: 0.9rem 1.2rem;
+  margin-bottom: 0.9rem;
+  transition: 0.2s;
+}
+.contact-detail-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px -8px rgba(0,0,0,0.08);
+}
+
+/* الأيقونة في كل بطاقة */
+.contact-icon {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+/* عنوان المعلومة (Email, Phone...) */
+.contact-detail-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #c17b3a;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+/* قيمة المعلومة */
+.contact-detail-value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #2c241a;
+}
+
+/* صورة الـ contact في الجانب الأيسر */
+.contact-image {
+  width: 100%;
+  max-width: 320px;
+  margin-top: 1.2rem;
+  display: block;
+}
+
+/* الجانب الأيمن: الفورم — بيستخدم reservation-card لكن بعرض أكبر */
+.contact-form-side {
+  flex: 1.4;
+  min-width: 280px;
+}
+
+/* TOAST — رسالة النجاح بعد إرسال فورم الـ contact */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px); /* مخفية تحت الشاشة */
+  background: #2e7d32;
+  color: white;
+  padding: 0.8rem 2rem;
+  border-radius: 40px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  z-index: 9999;
+}
+
+/* لما يتضاف class="show" من JS تظهر الرسالة */
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* DARK MODE للـ contact page */
+body.dark .contact-detail-card {
+  background: #1e1e1e;
+  border-color: #2e2018;
+}
+body.dark .contact-detail-value { color: #f0e6da; }
+body.dark .contact-info-side h2  { color: #f0e6da; }
+body.dark .contact-tagline       { color: #a07850; }
+
+/* RESPONSIVE — الـ contact layout يبقى عمود واحد على الموبايل */
+@media (max-width: 680px) {
+  .contact-layout {
+    flex-direction: column;
+  }
+  .contact-image {
+    max-width: 200px;
+    margin: 1rem auto 0;
+  }
+}
+
+/* كرت الـ index (featured cards) يبقى فيه Order btn */
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.card .order-card-btn {
+  width: 100%;
+  margin-top: auto;
+}
 
 
 
